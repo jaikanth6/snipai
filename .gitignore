@@ -1,0 +1,21 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Packages (extension has no build step)
+node_modules/
+
+# Secrets
+.env
+*.pem
+*.key
+
+# Archives
+*.zip
+*.crx

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnipAI Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <div class="logo-row">
+        <img src="../icons/icon48.svg" alt="SnipAI" width="32" height="32">
+        <div>
+          <h1>SnipAI Settings</h1>
+          <p class="subtitle">Configure AI auto-tagging and preferences</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- AI Configuration -->
+      <section class="card">
+        <h2 class="card-title">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 1l2 5h5l-4 3 1.5 5L9 11l-4.5 3L6 9 2 6h5L9 1z" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+          AI Auto-Tagging
+        </h2>
+        <p class="card-description">
+          When enabled, SnipAI will automatically generate titles, tags, and descriptions for saved snippets using an AI model.
+          This feature is entirely optional — SnipAI works great without it.
+        </p>
+
+        <div class="form-group toggle-row">
+          <label class="toggle-label" for="aiEnabled">
+            <span class="toggle-text">Enable AI auto-tagging</span>
+            <span class="toggle-hint">Requires an API key</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="aiEnabled">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="ai-fields" id="aiFields">
+          <div class="form-group">
+            <label for="apiKey">API Key</label>
+            <div class="input-with-action">
+              <input type="password" id="apiKey" class="form-input" placeholder="sk-...">
+              <button class="btn btn-sm btn-ghost" id="toggleKeyVisibility" title="Show/hide key">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" id="eyeIcon"><path d="M1 8s2.5-5 7-5 7 5 7 5-2.5 5-7 5-7-5-7-5z" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.3"/></svg>
+              </button>
+            </div>
+            <span class="form-hint">Your API key is stored locally and never shared. Supports OpenAI-compatible APIs.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="apiBaseUrl">API Base URL</label>
+            <input type="url" id="apiBaseUrl" class="form-input" placeholder="https://openrouter.ai/api/v1">
+            <span class="form-hint">
+              Default: OpenRouter. Works with any OpenAI-compatible endpoint
+              (OpenAI, Anthropic via proxy, Ollama, LM Studio, etc.)
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label for="model">Model</label>
+            <input type="text" id="model" class="form-input" placeholder="anthropic/claude-3.5-haiku">
+            <span class="form-hint">Model identifier. Examples: gpt-4o-mini, anthropic/claude-3.5-haiku, llama-3.1-8b</span>
+          </div>
+
+          <div class="form-group">
+            <button class="btn btn-primary" id="testConnection">Test Connection</button>
+            <span class="test-result" id="testResult"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Data Management -->
+      <section class="card">
+        <h2 class="card-title">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="2" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6 6h6M6 9h6M6 12h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          Data Management
+        </h2>
+        <p class="card-description">
+          Your snippets are stored locally using IndexedDB. Export regularly to keep backups.
+        </p>
+
+        <div class="button-row">
+          <button class="btn btn-ghost" id="exportAll">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v8M3 6l4 4 4-4M2 11v1h10v-1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Export All Snippets
+          </button>
+          <button class="btn btn-ghost btn-danger-text" id="clearAll">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 4h10M4 4V3a1 1 0 011-1h4a1 1 0 011 1v1M5 6.5v4M9 6.5v4M3.5 4l.5 8a1 1 0 001 1h4a1 1 0 001-1l.5-8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Clear All Snippets
+          </button>
+        </div>
+        <div id="snippetStats" class="stats-row"></div>
+      </section>
+
+      <!-- About -->
+      <section class="card">
+        <h2 class="card-title">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M9 5v1M9 8v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          About
+        </h2>
+        <div class="about-content">
+          <p><strong>SnipAI</strong> v1.0.0</p>
+          <p>A developer-focused code snippet manager with AI-powered auto-tagging.</p>
+          <p class="about-link">
+            <a href="https://github.com/jaikanth6/snipai" target="_blank" rel="noopener">GitHub Repository</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Status bar -->
+    <div class="status-bar" id="statusBar">
+      <span id="statusMessage"></span>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
